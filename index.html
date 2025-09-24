@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SBI - Customer Login</title>
+  <style>
+    :root{--sbi-blue:#0b65c2;--bg:#f4f7fb;--card:#ffffff}
+    *{box-sizing:border-box;font-family:Inter,system-ui,Arial}
+    body{margin:0;background:linear-gradient(180deg,#eef6ff,var(--bg));
+      min-height:100vh;display:flex;align-items:center;justify-content:center}
+    .container{width:960px;max-width:96%;display:flex;gap:32px;align-items:center}
+    .brand,.login{padding:28px;background:var(--card);border-radius:12px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.08)}
+    .login{width:420px}
+    input[type=text],input[type=password]{width:100%;padding:12px;
+      border:1px solid #d9e6fb;border-radius:8px;font-size:15px}
+    button{background:var(--sbi-blue);color:white;border:0;padding:10px 16px;
+      border-radius:8px;font-weight:600;cursor:pointer}
+    a{color:var(--sbi-blue);text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <h1>SBI Secure Banking</h1>
+      <p>Demo login page. Don’t use real credentials.</p>
+    </div>
+
+    <div class="login">
+      <h2>Customer Login</h2>
+      <form onsubmit="return handleLogin(event)">
+        <label>Customer ID<br>
+          <input id="custId" type="text" required />
+        </label><br><br>
+        <label>Password<br>
+          <input id="pwd" type="password" required />
+        </label><br><br>
+        <button type="submit">Log in</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function handleLogin(e){
+      e.preventDefault();
+      const id = document.getElementById('custId').value.trim();
+      if(id) location.href = 'dashboard.html?user='+encodeURIComponent(id);
+    }
+  </script>
+</body>
+</html>

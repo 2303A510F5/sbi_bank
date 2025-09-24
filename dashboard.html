@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SBI - Dashboard</title>
+  <style>
+    :root{--sbi-blue:#0b65c2;--bg:#f5f8fc}
+    *{box-sizing:border-box;font-family:Inter,system-ui,Arial}
+    body{margin:0;background:var(--bg)}
+    header{background:white;padding:16px 24px;
+      display:flex;justify-content:space-between;box-shadow:0 4px 18px rgba(2,6,23,0.06)}
+    nav a{margin-right:12px;color:var(--sbi-blue);text-decoration:none;font-weight:600}
+    main{padding:28px;max-width:900px;margin:auto}
+    .card{background:white;padding:16px;margin-bottom:20px;border-radius:12px;
+      box-shadow:0 6px 20px rgba(2,6,23,0.05)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid #eef3fb;text-align:left}
+  </style>
+</head>
+<body>
+  <header>
+    <h2>SBI Customer Portal</h2>
+    <nav>
+      <a href="dashboard.html">Overview</a>
+      <a href="statements.html">Statements</a>
+      <a href="login.html">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <h3 id="welcome">Welcome, Customer</h3>
+
+    <div class="card">
+      <h4>Account Balance</h4>
+      <p><strong>₹ 58,420.75</strong></p>
+      <p>Account: XXXXXXXX1234</p>
+    </div>
+
+    <div class="card">
+      <h4>Recent Transactions</h4>
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Description</th><th>Debit</th><th>Credit</th><th>Balance</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2025-09-23</td><td>UPI - Coffee Shop</td><td>₹240.00</td><td></td><td>₹58,660.75</td></tr>
+          <tr><td>2025-09-22</td><td>Salary Credit</td><td></td><td>₹45,000.00</td><td>₹58,900.75</td></tr>
+          <tr><td>2025-09-20</td><td>NEFT - Rent</td><td>₹12,000.00</td><td></td><td>₹13,900.75</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const user = params.get('user') || 'demo_customer';
+    document.getElementById('welcome').textContent = `Welcome, ${user}`;
+  </script>
+</body>
+</html>
